@@ -973,6 +973,10 @@ return {
           snippets = {
             -- Always load 'snippets/global.json' from config directory
             snippets.gen_loader.from_file(config_path .. '/snippets/global.json'),
+            -- Grayls / Grayscale snippets (local dev + installed copy)
+            snippets.gen_loader.from_file(config_path .. '/snippets/gray.json'),
+            snippets.gen_loader.from_file(vim.fn.expand('~/.local/share/grayls/snippets/gray.json')),
+            snippets.gen_loader.from_file(vim.fn.expand('~/src/grayls/snippets/gray.json')),
             -- Load from 'snippets/' directory of plugins, like 'friendly-snippets'
             snippets.gen_loader.from_lang({ lang_patterns = lang_patterns }),
           },
