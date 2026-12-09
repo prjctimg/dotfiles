@@ -42,25 +42,11 @@ return {
       -- be registered here even though this file loads later than lazy.nvim's
       -- spec collection.
       --
-      -- The grammar repo commits `node_modules`, which makes the tarball large
-      -- and often slow to download. A sparse copy of the pinned revision is
-      -- vendored in 'parsers/tree-sitter-gray/' instead, so `:TSInstall gray`
-      -- and `:TSUpdate` build locally. The fork URL is the fallback for
-      -- checkouts that do not have the vendored directory.
-      --
-      -- `queries = 'queries'` installs the upstream `highlights.scm`. The extra
-      -- queries this config needs (folds, indents, textobjects, locals) live in
-      -- 'queries/gray/' and are picked up from the config directory.
-      local gray_parser = vim.fs.joinpath(vim.fn.stdpath('config'), 'parsers', 'tree-sitter-gray')
+      -- Build the parser and pull queries from the fork.
       local gray_install = {
-        revision = 'f0c9dae1e97050cb8ac1c177b1b2a53abf9cbcff',
+        url = 'https://github.com/prjctimg/tree-sitter-gray',
         queries = 'queries',
       }
-      if vim.uv.fs_stat(gray_parser) then
-        gray_install.path = gray_parser
-      else
-        gray_install.url = 'https://github.com/prjctimg/tree-sitter-gray'
-      end
       vim.api.nvim_create_autocmd('User', {
         pattern = 'TSUpdate',
         callback = function()

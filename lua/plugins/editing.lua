@@ -125,6 +125,7 @@ return {
           timer = 200,
         },
         ring = { history_length = 100 }, -- 'shada' storage (no sqlite dependency)
+        system_clipboard = { sync_with_ring = true },
       })
     end,
   },
