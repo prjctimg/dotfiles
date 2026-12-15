@@ -38,26 +38,12 @@ return {
     event = 'VeryLazy',
   },
   {
-    '2kabhishek/nerdy.nvim',
-    event = 'VeryLazy',
-    -- nerdy.nvim (glyph picker; may need a picker integration at runtime)
-    config = function()
-      pcall(function()
-        require('nerdy').setup({ max_recents = 30, add_default_keybindings = true })
-      end)
-    end,
-  },
-  {
-    'allaman/emoji.nvim',
+    'prjctimg/icons.nvim',
     event = 'VeryLazy',
     config = function()
-      -- No `plugin_path` override any more: the previous config had to point it at
-      -- `stdpath('data')..'/site/pack/core/opt/'` because that is where `vim.pack`
-      -- installs plugins. emoji.nvim's own default already is
-      -- `stdpath('data')..'/lazy/'`, which is exactly lazy.nvim's layout.
-      pcall(function()
-        require('emoji').setup({ enable_cmp_integration = false, ui_select = true })
-      end)
+      require('icons').setup({
+        default_mode = 'emoji', -- 'nerd' | 'emoji'
+      })
     end,
   },
   {
