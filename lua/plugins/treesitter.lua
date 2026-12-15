@@ -21,6 +21,9 @@ local languages = {
   'css',
   'html',
   'python',
+  'erlang',
+  'elixir',
+  'heex',
   'nix',
   'git_config',
   'gitignore',
@@ -28,32 +31,34 @@ local languages = {
   'regex',
 }
 
+-- Grayscale parser registration
+--
+-- 'tree-sitter-gray' is not part of nvim-treesitter's parser registry, so it
+-- has to be added to `require('nvim-treesitter.parsers')`. nvim-treesitter
+-- reloads that table and fires `User TSUpdate` before every install/update, so
+-- the registration must happen both now and on that event. Register eagerly (at
+-- spec import time) so :TSInstall/:TSUpdate know about the parser even before
+-- this plugin lazy-loads on a file event.
+local gray_install = {
+  url = 'https://github.com/prjctimg/tree-sitter-gray',
+  queries = 'queries',
+}
+local function register_gray()
+  local ok, parsers = pcall(require, 'nvim-treesitter.parsers')
+  if ok then parsers.gray = { install_info = gray_install } end
+end
+register_gray()
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'TSUpdate',
+  callback = register_gray,
+  desc = 'Register the Grayscale tree-sitter parser',
+})
+
 return {
   {
     'nvim-treesitter/nvim-treesitter',
     event = { 'BufReadPre', 'BufNewFile' },
     config = function()
-      -- Grayscale parser registration
-      --
-      -- 'tree-sitter-gray' is not part of nvim-treesitter's parser registry, so
-      -- it has to be added to `require('nvim-treesitter.parsers')` from the
-      -- `User TSUpdate` hook. nvim-treesitter fires that event (and reloads its
-      -- parser table) before every install/update, which is why the entry can
-      -- be registered here even though this file loads later than lazy.nvim's
-      -- spec collection.
-      --
-      -- Build the parser and pull queries from the fork.
-      local gray_install = {
-        url = 'https://github.com/prjctimg/tree-sitter-gray',
-        queries = 'queries',
-      }
-      vim.api.nvim_create_autocmd('User', {
-        pattern = 'TSUpdate',
-        callback = function()
-          require('nvim-treesitter.parsers').gray = { install_info = gray_install }
-        end,
-        desc = 'Register the Grayscale tree-sitter parser',
-      })
 
       -- Define languages which will have parsers installed and auto enabled.
       local isnt_installed = function(lang)

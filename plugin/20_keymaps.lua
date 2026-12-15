@@ -622,6 +622,9 @@ nmap_leader('cR', '<Cmd>lua vim.lsp.buf.rename()<CR>', 'Rename (LSP)')
 nmap_leader('cI', '<Cmd>checkhealth vim.lsp<CR>', 'LSP health')
 nmap_leader('cc', '<Cmd>lua vim.lsp.codelens.run()<CR>', 'Run codelens')
 nmap_leader('cC', '<Cmd>lua vim.lsp.codelens.refresh()<CR>', 'Refresh codelens')
+nmap_leader('cT', function()
+  require('graytest').run()
+end, 'Test (Grayscale)')
 
 -- Toggle inlay hints (LazyVim: <leader>uh)
 map('n', '<Leader>uh', function()
@@ -821,8 +824,8 @@ end)
 
 -- Misc commands
 map({ 'n', 'i' }, '<C-9>', '<Cmd>lua MiniSessions.restart()<CR>') -- was ':restart'
-map({ 'n', 'i' }, '<A-1>', '<cmd>Nerdy<cr>')
-map({ 'n', 'i' }, '<A-2>', '<cmd>Emoji<cr>') -- emoji picker
+map({ 'n', 'i' }, '<A-1>', '<cmd>Icons nerd<cr>', { desc = 'Icon picker (nerd)' })
+map({ 'n', 'i' }, '<A-2>', '<cmd>Icons emoji<cr>', { desc = 'Icon picker (emoji)' })
 
 -- Plugin manager. `<Leader>l` is already the Language group, so this goes on the
 -- Alt palette instead; `:Lazy` is provided by 'lazy.nvim' itself, which is

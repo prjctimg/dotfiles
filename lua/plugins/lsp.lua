@@ -135,6 +135,35 @@ return {
         vim.lsp.enable('grayls')
       end
 
+      -- Erlang =============================================================
+      --
+      -- Prefer ELP (Erlang Language Platform, WhatsApp): more feature-rich
+      -- (semantic analysis, refactors/code actions, diagnostics, inlay hints,
+      -- call hierarchy) and better on large codebases than erlang_ls.
+      -- Fall back to erlang_ls if ELP is not installed.
+      if vim.fn.executable('elp') == 1 then
+        vim.lsp.enable('elp')
+      elseif vim.fn.executable('erlang_ls') == 1 then
+        vim.lsp.config('erlangls', {
+          cmd = { 'erlang_ls' },
+          filetypes = { 'erlang' },
+          root_markers = { 'rebar.config', 'erlang.mk', '.git' },
+        })
+        vim.lsp.enable('erlangls')
+      end
+
+      -- Elixir =============================================================
+      --
+      -- Prefer ElixirLS when installed locally (richer: Dialyzer, inlay hints,
+      -- debugger integration). Fall back to Next LS (single binary, easy).
+      local elixirls_cmd = vim.fn.expand('~/.local/share/elixir-ls/language_server.sh')
+      if vim.fn.executable(elixirls_cmd) == 1 then
+        vim.lsp.config('elixirls', { cmd = { elixirls_cmd } })
+        vim.lsp.enable('elixirls')
+      elseif vim.fn.executable('nextls') == 1 then
+        vim.lsp.enable('nextls')
+      end
+
       -- Use `:h vim.lsp.enable()` to automatically enable language server based on
       -- the rules provided by 'nvim-lspconfig'.
       -- Use `:h vim.lsp.config()` or 'after/lsp/' directory to configure servers.
